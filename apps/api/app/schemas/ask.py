@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class AskRequest(BaseModel):
@@ -39,9 +39,32 @@ class AskResponse(BaseModel):
     model_name: str | None = None
 
 
+class AskWarmupResponse(BaseModel):
+    provider: str
+    model: str | None = None
+    ready: bool
+
+
 class ModelAnswer(BaseModel):
     answer: str
     summary: str
     citation_ids: list[str]
     caveats: list[str] = []
     confidence: str = "medium"
+
+    @field_validator("citation_ids", "caveats", mode="before")
+    @classmethod
+    def coerce_to_list(cls, value: object) -> object:
+        # Small local models sometimes emit a bare string where a list is expected.
+        if isinstance(value, str):
+            return [value] if value.strip() else []
+        if value is None:
+            return []
+        return value
+
+    @field_validator("answer", "summary", mode="before")
+    @classmethod
+    def coerce_to_text(cls, value: object) -> object:
+        if isinstance(value, list):
+            return " ".join(str(part) for part in value)
+        return value

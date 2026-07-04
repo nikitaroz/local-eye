@@ -5,14 +5,23 @@ import { ActiveRadar } from "./ActiveRadar";
 import { PersonalizedDigest } from "./PersonalizedDigest";
 
 const TOPICS = ["Housing", "Zoning", "Residential development", "Short-term rentals"];
+const MEETING_LOOKBACK_DAYS = 180;
+const VISIBLE_MEETINGS = 4;
+const VISIBLE_AGENDA_ITEMS = 4;
 
 export default async function DashboardPage() {
   const items = await getItems();
-  const meetings = await getUpcomingMeetings("2026-01-01T00:00:00-06:00");
+  const lookbackStart = new Date(Date.now() - MEETING_LOOKBACK_DAYS * 24 * 60 * 60 * 1000);
+  const allMeetings = await getUpcomingMeetings(lookbackStart.toISOString());
+  // Most recent civic activity first; the corpus is a bounded local sample.
+  const meetings = [...allMeetings].sort(
+    (a, b) => new Date(b.starts_at).getTime() - new Date(a.starts_at).getTime(),
+  );
+  const visibleMeetings = meetings.slice(0, VISIBLE_MEETINGS);
   const currentLawItems = items.filter((item) => item.item_kind === "code_section");
   const matterItems = items.filter((item) => item.item_kind !== "code_section");
   const documentBackedCount = currentLawItems.length + matterItems.length;
-  const nextMeeting = meetings[0] ?? null;
+  const latestMeeting = meetings[0] ?? null;
 
   return (
     <main className="min-h-screen text-ink">
@@ -66,7 +75,7 @@ export default async function DashboardPage() {
           <MetricCard label="Source records" value={items.length.toString()} detail={`${documentBackedCount} tracked legal items`} />
           <MetricCard label="Current rules" value={currentLawItems.length.toString()} detail="Codified Austin code references" />
           <MetricCard label="Council activity" value={matterItems.length.toString()} detail="Matters, ordinances, and agenda links" />
-          <MetricCard label="Upcoming meetings" value={meetings.length.toString()} detail={nextMeeting ? shortDate(nextMeeting.starts_at) : "No upcoming date found"} />
+          <MetricCard label="Tracked meetings" value={meetings.length.toString()} detail={latestMeeting ? `Latest: ${shortDate(latestMeeting.starts_at)}` : "No meeting records found"} />
         </div>
       </section>
 
@@ -82,14 +91,15 @@ export default async function DashboardPage() {
             <div className="border-b border-line p-6">
               <h2 className="text-xl font-semibold tracking-tight">Meeting activity</h2>
               <p className="mt-1 text-sm leading-6 text-muted">
-                Agenda material is shown as meeting context, not as current law.
+                Recent council and committee meetings. Agenda material is shown as meeting context,
+                not as current law.
               </p>
             </div>
             {meetings.length === 0 ? (
-              <EmptyState message="No upcoming meeting records are available." />
+              <EmptyState message="No recent meeting records are available." />
             ) : (
               <div className="divide-y divide-line">
-                {meetings.map((meeting) => (
+                {visibleMeetings.map((meeting) => (
                   <article className="p-6" key={meeting.id}>
                     <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                       <div>
@@ -106,24 +116,37 @@ export default async function DashboardPage() {
                       ) : null}
                     </div>
                     <div className="mt-4 space-y-3">
-                      {meeting.items.map((item) => (
+                      {meeting.items.slice(0, VISIBLE_AGENDA_ITEMS).map((item) => (
                         <div className="rounded-xl border border-line bg-panel p-3.5 transition hover:border-civic/30" key={item.id}>
                           <p className="text-xs font-medium uppercase tracking-wide text-muted">
                             Agenda {item.agenda_number ?? "number unavailable"}
                           </p>
                           {item.legal_item_id ? (
-                            <Link className="mt-1 block text-sm leading-6 text-ink hover:text-civic" href={`/items/${item.legal_item_id}`}>
+                            <Link className="mt-1 line-clamp-3 block text-sm leading-6 text-ink hover:text-civic" href={`/items/${item.legal_item_id}`}>
                               {item.title}
                             </Link>
                           ) : (
-                            <p className="mt-1 text-sm leading-6">{item.title}</p>
+                            <p className="mt-1 line-clamp-3 text-sm leading-6">{item.title}</p>
                           )}
                           {item.disposition ? <p className="mt-1 text-xs text-muted">Disposition: {item.disposition}</p> : null}
                         </div>
                       ))}
+                      {meeting.items.length > VISIBLE_AGENDA_ITEMS ? (
+                        <p className="text-xs text-muted">
+                          + {meeting.items.length - VISIBLE_AGENDA_ITEMS} more agenda item
+                          {meeting.items.length - VISIBLE_AGENDA_ITEMS === 1 ? "" : "s"} on this
+                          agenda
+                        </p>
+                      ) : null}
                     </div>
                   </article>
                 ))}
+                {meetings.length > VISIBLE_MEETINGS ? (
+                  <p className="p-6 text-xs text-muted">
+                    Showing the {VISIBLE_MEETINGS} most recent of {meetings.length} tracked
+                    meetings.
+                  </p>
+                ) : null}
               </div>
             )}
           </section>

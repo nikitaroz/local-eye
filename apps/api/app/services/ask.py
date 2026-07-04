@@ -152,6 +152,8 @@ Return only JSON with this shape:
 If the context does not support an answer, say so and cite the closest relevant context
 only if it is genuinely relevant.
 Keep the answer concise. Prefer 2 short paragraphs or fewer.
+Never mention citation_id values or bracket numbers inside the "answer" or "summary" text;
+they belong only in the "citation_ids" array.
 
 Question: {question}
 
@@ -195,7 +197,7 @@ async def call_ollama(
                 "stream": False,
                 "format": "json",
                 "keep_alive": "15m",
-                "options": {"temperature": 0.1, "num_predict": 180, "num_ctx": 2048},
+                "options": {"temperature": 0.1, "num_predict": 360, "num_ctx": 2048},
             },
         )
         response.raise_for_status()
@@ -268,6 +270,24 @@ def extractive_answer(
     )
 
 
+UUID_REGEX = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+CITATION_MENTION_PATTERN = re.compile(
+    rf"\s*\(?(?:as per|per|see|from)?\s*(?:citation[_ ]?ids?|citations?|source ids?)\s*:?\s*"
+    rf"{UUID_REGEX}(?:\s*(?:,|and)\s*{UUID_REGEX})*\)?",
+    flags=re.IGNORECASE,
+)
+BARE_UUID_PATTERN = re.compile(rf"\s*\(?{UUID_REGEX}\)?", flags=re.IGNORECASE)
+
+
+def scrub_citation_ids(value: str) -> str:
+    # Small local models occasionally leak citation UUIDs into prose; drop the mention.
+    cleaned = CITATION_MENTION_PATTERN.sub("", value)
+    cleaned = BARE_UUID_PATTERN.sub("", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"\s+([.,;:!?])", r"\1", cleaned)
+    return cleaned.strip()
+
+
 def citation_from_hit(hit: RetrievalHit) -> AnswerCitation:
     return AnswerCitation(
         citation_id=str(hit.chunk_id),
@@ -338,8 +358,8 @@ def finalize_answer(
     caveats.append("This is civic information from source records, not legal advice.")
 
     return AskResponse(
-        answer=model_answer.answer,
-        summary=model_answer.summary,
+        answer=scrub_citation_ids(model_answer.answer),
+        summary=scrub_citation_ids(model_answer.summary),
         jurisdictions=sorted({hit.jurisdiction for hit in selected_hits}),
         statuses=statuses_from_context(selected_hits),
         citations=[citation_from_hit(hit) for hit in selected_hits],
@@ -395,8 +415,7 @@ async def answer_question(
                 question,
                 retrieval.selected_context,
                 caveat=(
-                    "Local Ollama generation was unavailable, "
-                    "so an extractive fallback was used."
+                    "Local Ollama generation was unavailable, so an extractive fallback was used."
                 ),
             )
             final_provider = "extractive"

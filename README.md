@@ -194,6 +194,16 @@ For a larger or smaller demo corpus:
 make ingest-legistar-live RECENT_MATTER_LIMIT=500 EVENT_LIMIT=40 MIN_MATTERS=100 MAX_MATTERS=175
 ```
 
+Extracting text from already-ingested Legistar attachments:
+
+```bash
+make extract-attachments ATTACHMENT_LIMIT=80 ATTACHMENT_MAX_MB=20
+```
+
+The extractor downloads official attachment URLs already stored in the database, skips oversized
+files, marks parse failures, and creates searchable chunks for PDFs and Word documents. Re-run it
+to continue through remaining metadata-only attachments.
+
 The configured default Legistar base is `https://webapi.legistar.com/v1/austintexas`, based on the initial smoke test documented in `docs/PRODUCT_SPEC.md` and `docs/DECISIONS.md`.
 
 ## Environment

@@ -172,10 +172,13 @@ export async function getItem(id: string): Promise<ItemDetail | null> {
   }
 }
 
-export async function getUpcomingMeetings(fromDate?: string): Promise<MeetingSummary[]> {
+export async function getUpcomingMeetings(fromDate?: string, limit = 50): Promise<MeetingSummary[]> {
   try {
-    const params = fromDate ? `?from_date=${encodeURIComponent(fromDate)}` : "";
-    const response = await fetch(`${apiBaseUrl}/meetings/upcoming${params}`, { cache: "no-store" });
+    const params = new URLSearchParams({ limit: String(limit) });
+    if (fromDate) {
+      params.set("from_date", fromDate);
+    }
+    const response = await fetch(`${apiBaseUrl}/meetings/upcoming?${params}`, { cache: "no-store" });
     if (!response.ok) {
       return [];
     }
@@ -184,6 +187,31 @@ export async function getUpcomingMeetings(fromDate?: string): Promise<MeetingSum
   } catch {
     return [];
   }
+}
+
+export function warmupAsk(): void {
+  // Fire-and-forget: preload the local model so the first question is fast.
+  fetch(`${apiBaseUrl}/ask/warmup`, { method: "POST" }).catch(() => undefined);
+}
+
+export function providerLabel(provider: string): string {
+  if (provider === "ollama") {
+    return "Local model";
+  }
+  if (provider === "extractive") {
+    return "Source excerpts";
+  }
+  return provider;
+}
+
+export function confidenceTone(confidence: string): string {
+  if (confidence === "high") {
+    return "border-emerald-200 bg-emerald-50 text-emerald-800";
+  }
+  if (confidence === "medium") {
+    return "border-amber-200 bg-amber-50 text-amber-800";
+  }
+  return "border-slate-200 bg-slate-50 text-slate-700";
 }
 
 export async function askQuestion(question: string): Promise<AskResponse> {
