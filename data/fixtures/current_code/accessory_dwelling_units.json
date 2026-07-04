@@ -1,0 +1,20 @@
+{
+  "external_id": "austin-code-25-2-adu-fixture",
+  "jurisdiction": {
+    "name": "City of Austin",
+    "government_level": "municipal",
+    "state": "TX",
+    "source_type": "current_code_fixture",
+    "source_identifier": "austin-current-code-curated"
+  },
+  "source_url": "https://library.municode.com/tx/austin/codes/code_of_ordinances",
+  "retrieved_at": "2026-07-03T00:00:00Z",
+  "publication_date": null,
+  "effective_at": null,
+  "code_section": "Title 25, Accessory Dwelling Unit Fixture",
+  "heading": "Accessory Dwelling Units",
+  "status_label": "current codified law",
+  "is_current": true,
+  "topics": ["housing", "zoning", "residential development", "accessory dwelling units"],
+  "raw_text": "Accessory dwelling unit rules govern when an additional dwelling unit may be located on a residential lot. The rules may address occupancy, unit size, parking, utility service, and site development standards. A property owner must comply with applicable zoning and permitting requirements before constructing or using an accessory dwelling unit. This curated fixture is representative current-law text for MVP development and is not a complete copy of the Austin City Code."
+}

@@ -1,0 +1,20 @@
+{
+  "external_id": "austin-code-25-2-residential-zoning-fixture",
+  "jurisdiction": {
+    "name": "City of Austin",
+    "government_level": "municipal",
+    "state": "TX",
+    "source_type": "current_code_fixture",
+    "source_identifier": "austin-current-code-curated"
+  },
+  "source_url": "https://library.municode.com/tx/austin/codes/code_of_ordinances",
+  "retrieved_at": "2026-07-03T00:00:00Z",
+  "publication_date": null,
+  "effective_at": null,
+  "code_section": "Title 25, Residential Zoning Compatibility Fixture",
+  "heading": "Residential Zoning Compatibility",
+  "status_label": "current codified law",
+  "is_current": true,
+  "topics": ["housing", "zoning", "residential development"],
+  "raw_text": "Residential zoning districts regulate allowed residential uses, site development standards, and compatibility requirements. Development standards may address building height, setbacks, lot area, impervious cover, parking, and related review requirements. Compatibility standards may apply when a property is near certain residential uses or districts. This curated fixture is representative current-law text for MVP development and is not a complete copy of the Austin City Code."
+}

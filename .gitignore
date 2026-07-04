@@ -1,0 +1,29 @@
+# Python
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+__pycache__/
+*.py[cod]
+
+# Local Python environments and caches
+.cache/
+.venv/
+.uv-cache/
+apps/api/.venv/
+apps/api/.uv-cache/
+
+# Node
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+apps/web/.next/
+apps/web/test-results/
+apps/web/playwright-report/
+
+# Environment and local data
+.env
+.DS_Store
+
+# Logs
+*.log

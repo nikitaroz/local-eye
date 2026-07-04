@@ -1,0 +1,118 @@
+{
+  "fixture_name": "austin_zoning_matter_sample",
+  "retrieved_at": "2026-07-03T21:20:00-05:00",
+  "base_url": "https://webapi.legistar.com/v1/austintexas",
+  "jurisdiction": {
+    "name": "City of Austin",
+    "government_level": "municipal",
+    "state": "TX",
+    "source_type": "legistar",
+    "source_identifier": "austintexas"
+  },
+  "matters": [
+    {
+      "MatterId": 28436,
+      "MatterGuid": "CA4513FA-313E-421E-9C2C-5A920E7C3843",
+      "MatterLastModifiedUtc": "2026-05-21T23:04:16.25",
+      "MatterFile": "26-1920",
+      "MatterName": null,
+      "MatterTitle": "C814-2018-0122.03 - Circuit of the Americas PUD Amendment #3 - Approve second and third readings of an ordinance amending City Code Title 25 and Ordinance No. 20201001-042 by rezoning property locally known as 9201 Circuit of the Americas Boulevard (Dry Creek and Maha Watersheds) from planned unit development (PUD) district zoning to planned unit development (PUD) district zoning, to change conditions of zoning. The ordinance may include exemption from or waiver of fees, alternative funding methods, modifications of City regulations, and acquisition of property. First Reading approved April 23, 2026. Vote: 10-0. Council Member Harper-Madison was absent. Owner/Applicant: Circuit of the Americas, Inc. (Alyssa Epstein, Secretary). Agent: Armbrust & Brown, PLLC (Michael J. Whellan). City Staff: Sherri Sirwaitis, Austin Planning, 512-974-3057.",
+      "MatterTypeId": 51,
+      "MatterTypeName": "Zoning and Neighborhood Plan Amendments",
+      "MatterStatusId": 80,
+      "MatterStatusName": "Agenda Ready",
+      "MatterBodyId": 138,
+      "MatterBodyName": "City Council",
+      "MatterIntroDate": "2026-05-21T00:00:00",
+      "MatterAgendaDate": "2026-05-28T00:00:00",
+      "MatterPassedDate": null,
+      "MatterEnactmentDate": null,
+      "MatterEnactmentNumber": null,
+      "MatterRequester": "Planning",
+      "MatterVersion": "1",
+      "MatterRestrictViewViaWeb": false
+    }
+  ],
+  "matter_histories": {
+    "28436": []
+  },
+  "matter_attachments": {
+    "28436": [
+      {
+        "MatterAttachmentId": 83434,
+        "MatterAttachmentGuid": "EB937AAD-A87D-4770-B9C5-BEFC6AADE791",
+        "MatterAttachmentLastModifiedUtc": "2026-05-21T13:49:54.49",
+        "MatterAttachmentName": "Draft Ordinance",
+        "MatterAttachmentHyperlink": "https://austintexas.legistar1.com/austintexas/attachments/c2794491-e9d0-4eea-9dd5-ea36642248e2.pdf",
+        "MatterAttachmentFileName": "c2794491-e9d0-4eea-9dd5-ea36642248e2.pdf",
+        "MatterAttachmentMatterVersion": "0",
+        "MatterAttachmentIsSupportingDocument": false,
+        "MatterAttachmentShowOnInternetPage": true,
+        "MatterAttachmentSort": 1
+      },
+      {
+        "MatterAttachmentId": 83491,
+        "MatterAttachmentGuid": "EED21597-20B4-4553-BBCF-5F5313A42744",
+        "MatterAttachmentLastModifiedUtc": "2026-05-21T22:06:36.423",
+        "MatterAttachmentName": "Staff Report",
+        "MatterAttachmentHyperlink": "https://austintexas.legistar1.com/austintexas/attachments/ba8688cc-1a7b-41c7-a589-76dc21b76830.pdf",
+        "MatterAttachmentFileName": "ba8688cc-1a7b-41c7-a589-76dc21b76830.pdf",
+        "MatterAttachmentMatterVersion": "0",
+        "MatterAttachmentIsSupportingDocument": false,
+        "MatterAttachmentShowOnInternetPage": true,
+        "MatterAttachmentSort": 2
+      },
+      {
+        "MatterAttachmentId": 83521,
+        "MatterAttachmentGuid": "E69091D8-476E-480D-9E7A-F669B7FDAB53",
+        "MatterAttachmentLastModifiedUtc": "2026-05-21T23:04:16.25",
+        "MatterAttachmentName": "Recommendation for Action",
+        "MatterAttachmentHyperlink": "https://austintexas.legistar1.com/austintexas/attachments/f2a3fce9-3eec-41db-b713-d3ce47e64163.doc",
+        "MatterAttachmentFileName": "f2a3fce9-3eec-41db-b713-d3ce47e64163.doc",
+        "MatterAttachmentMatterVersion": "0",
+        "MatterAttachmentIsSupportingDocument": false,
+        "MatterAttachmentShowOnInternetPage": true,
+        "MatterAttachmentSort": 3
+      }
+    ]
+  },
+  "events": [
+    {
+      "EventId": 4073,
+      "EventGuid": "5E0E5C4B-E3AB-4214-8DDE-57C94DF985E9",
+      "EventLastModifiedUtc": "2026-05-21T23:43:46.677",
+      "EventBodyId": 138,
+      "EventBodyName": "City Council",
+      "EventDate": "2026-05-28T00:00:00",
+      "EventTime": "10:00 AM",
+      "EventAgendaStatusName": "Final",
+      "EventMinutesStatusName": "Draft",
+      "EventLocation": "Austin City Hall",
+      "EventAgendaFile": "https://austintexas.legistar1.com/austintexas/meetings/2026/5/4073_A_City_Council_26-05-28_City_Council_Agenda.pdf",
+      "EventAgendaLastPublishedUTC": "2026-05-21T23:43:46.56",
+      "EventInSiteURL": "https://austintexas.legistar.com/MeetingDetail.aspx?LEGID=4073&GID=684&G=4BED8896-C64D-4912-8005-D624C5197AA5"
+    }
+  ],
+  "event_items": {
+    "4073": [
+      {
+        "EventItemId": 389991,
+        "EventItemGuid": "428F9FAB-9732-4965-8EBB-9014DA82A945",
+        "EventItemLastModifiedUtc": "2026-05-21T22:19:43.81",
+        "EventItemEventId": 4073,
+        "EventItemAgendaSequence": 159,
+        "EventItemAgendaNumber": "111.",
+        "EventItemVersion": "1",
+        "EventItemActionName": null,
+        "EventItemActionText": null,
+        "EventItemPassedFlagName": null,
+        "EventItemTitle": "C814-2018-0122.03 - Circuit of the Americas PUD Amendment #3 - Approve second and third readings of an ordinance amending City Code Title 25 and Ordinance No. 20201001-042 by rezoning property locally known as 9201 Circuit of the Americas Boulevard (Dry Creek and Maha Watersheds) from planned unit development (PUD) district zoning to planned unit development (PUD) district zoning, to change conditions of zoning. The ordinance may include exemption from or waiver of fees, alternative funding methods, modifications of City regulations, and acquisition of property. First Reading approved April 23, 2026. Vote: 10-0. Council Member Harper-Madison was absent. Owner/Applicant: Circuit of the Americas, Inc. (Alyssa Epstein, Secretary). Agent: Armbrust & Brown, PLLC (Michael J. Whellan). City Staff: Sherri Sirwaitis, Austin Planning, 512-974-3057.",
+        "EventItemMatterId": 28436,
+        "EventItemMatterGuid": "CA4513FA-313E-421E-9C2C-5A920E7C3843",
+        "EventItemMatterFile": "26-1920",
+        "EventItemMatterType": "Zoning and Neighborhood Plan Amendments",
+        "EventItemMatterStatus": "Agenda Ready"
+      }
+    ]
+  }
+}

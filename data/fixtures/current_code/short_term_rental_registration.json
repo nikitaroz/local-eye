@@ -1,0 +1,20 @@
+{
+  "external_id": "austin-code-25-2-str-registration-fixture",
+  "jurisdiction": {
+    "name": "City of Austin",
+    "government_level": "municipal",
+    "state": "TX",
+    "source_type": "current_code_fixture",
+    "source_identifier": "austin-current-code-curated"
+  },
+  "source_url": "https://library.municode.com/tx/austin/codes/code_of_ordinances",
+  "retrieved_at": "2026-07-03T00:00:00Z",
+  "publication_date": null,
+  "effective_at": null,
+  "code_section": "Title 25, Short-Term Rental Registration Fixture",
+  "heading": "Short-Term Rental Registration",
+  "status_label": "current codified law",
+  "is_current": true,
+  "topics": ["housing", "short-term rentals", "property rules"],
+  "raw_text": "Short-term rental operators must register a short-term rental use before advertising or operating the use. A registration is associated with the dwelling unit and must be renewed as required by city code. The operator must maintain local contact information and comply with occupancy, noise, trash, and life-safety requirements. This curated fixture is representative current-law text for MVP development and is not a complete copy of the Austin City Code."
+}
